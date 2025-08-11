@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Paiement avec Nom</title>
+    <script src="https://www.paypal.com/sdk/js?client-id=Ac11y6XFFwv5n9jLPiOw0Y2R3QaF6n2JZiBP2NZibpvYXKApNe-5lw3bPEYE-sLvtR25xpgUE7oQlQMp&currency=EUR"></script>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; margin-top: 50px; }
+        .card { display: inline-block; border: 1px solid #ccc; padding: 20px; border-radius: 10px; }
+        img { width: 300px; border-radius: 10px; }
+        input { padding: 10px; margin-top: 10px; width: 90%; }
+        #paypal-button-container { margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <img src="daichy.jpg" alt="Image">
+        <br>
+        <input type="text" id="nom" placeholder="Entrez votre nom" required>
+        <div id="paypal-button-container"></div>
+    </div>
+
+    <script>
+        paypal.Buttons({
+            createOrder: function(data, actions) {
+                const nom = document.getElementById('nom').value.trim();
+                if (!nom) {
+                    alert("Veuillez entrer votre nom avant de payer.");
+                    return;
+                }
+                return actions.order.create({
+                    purchase_units: [{
+                        amount: { value: '2.50' }, // Montant en euros
+                        description: "Vote pour " + nom
+                    }]
+                });
+            },
+            onApprove: function(data, actions) {
+                return actions.order.capture().then(function(details) {
+                    const nom = document.getElementById('nom').value.trim();
+                    fetch(window.location.href, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                        body: 'nom=' + encodeURIComponent(nom)
+                    })
+                    .then(res => res.text())
+                    .then(res => {
+                        if (res === "success") {
+                            alert("Paiement confirmé et nom enregistré !");
+                            document.getElementById('nom').value = "";
+                        } else {
+                            alert("Paiement OK mais problème d'enregistrement.");
+                        }
+                    });
+                });
+            }
+        }).render('#paypal-button-container');
+    </script>
+</body>
+</html>

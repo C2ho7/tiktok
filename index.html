@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Photo VS Photo</title>
+    <style>
+        /* Ton CSS inchangé */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f0f0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header,
+        footer {
+            background-color: #222;
+            color: white;
+            text-align: center;
+            padding: 15px 10px;
+        }
+
+        main {
+            flex-grow: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            padding: 30px 10px;
+            background-color: white;
+            max-width: 900px;
+            margin: 20px auto;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .photo-container {
+            position: relative;
+            width: 40%;
+            max-width: 350px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .photo-container img {
+            width: 100%;
+            height: 350px;
+            /* hauteur fixe identique pour toutes */
+            object-fit: cover;
+            /* recadre pour remplir sans déformer */
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+            display: block;
+        }
+
+        .photo-container button {
+            margin-top: 15px;
+            padding: 10px 20px;
+            font-size: 1rem;
+            border: none;
+            border-radius: 5px;
+            background-color: #d32f2f;
+            color: white;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .photo-container button:hover {
+            background-color: #b02828;
+        }
+
+        .vs {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #d32f2f;
+            align-self: center;
+            user-select: none;
+        }
+
+        @media (max-width: 600px) {
+            .photo-container img {
+                height: 250px;
+                /* hauteur réduite sur petit écran */
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>LA VAR DES TEAMS.<br><br>&#x1F981;DEFEND TA TEAM.&#x1F981;</h1>
+    </header>
+    <main>
+        <div class="photo-container">
+            <img src="salolo.jpg" alt="Photo 1" />
+            <button onclick="location.href='http://localhost/wamp64/www/formulaire/gimpweb/vote1.php'">Voter</button>
+        </div>
+        <div class="vs">VS</div>
+        <div class="photo-container">
+            <img src="daichy.jpg" alt="Photo 2" />
+            <button onclick="location.href='http://localhost/wamp64/www/formulaire/gimpweb/vote2.php'">Voter</button>
+        </div>
+    </main>
+    <footer>
+        &copy; 2025 &#x1F981;DEFEND TA TEAM.&#x1F981; - Tous droits réservés
+    </footer>
+</body>
+
+</html>
